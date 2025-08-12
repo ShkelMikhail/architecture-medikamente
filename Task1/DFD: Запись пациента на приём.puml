@@ -1,0 +1,20 @@
+@startuml
+title DFD — Запись пациента на приём (As-Is) с уязвимостями
+
+actor "Пациент" as Patient
+rectangle "Администратор\n(ввод данных)" as Admin
+database "Журнал приёма (Excel)" as Journal
+database "Список пациентов (Excel)" as PatientList
+
+Patient -[#0000FF]-> Admin : <color:red>ПД</color>
+Admin -[#0000FF]-> Journal : <color:red>ввод данных</color>
+Journal -[#0000FF]-> PatientList : <color:red>копирование</color>
+
+'  Стилизация
+skinparam databaseBackgroundColor #23873fff
+skinparam databaseBorderColor red
+skinparam databaseBorderThickness 2
+@enduml
+
+
+

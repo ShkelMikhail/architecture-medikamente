@@ -1,0 +1,22 @@
+@startuml
+title DFD — Учёт оплат и интеграция с 1C (As-Is)
+
+actor "Кассир" as Kassir
+actor "Пациент" as Patient
+rectangle "Приём оплаты" as Payment
+rectangle "Регистрация в 1C" as Reg1C
+database "Excel-отчёт по оплатам" as ExcelPayments
+database "1C:Бухгалтерия" as OneCBuh
+
+Kassir -[#0000FF]-> Payment : <color:red>данные по чеку</color>
+Payment -[#0000FF]-> ExcelPayments : <color:red>ввод</color>
+Payment -[#0000FF]-> Reg1C : <color:red>копирование</color>
+Patient -[#0000FF]-> Reg1C : <color:red>оплата</color>
+Reg1C -[#0000FF]-> OneCBuh : <color:red>ввод</color>
+
+' Стилизация
+skinparam databaseBackgroundColor #CCCCCC
+skinparam databaseBorderColor red
+skinparam databaseBorderThickness 2
+@enduml
+

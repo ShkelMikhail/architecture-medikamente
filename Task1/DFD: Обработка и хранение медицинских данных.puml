@@ -1,0 +1,24 @@
+@startuml
+title DFD — Обработка и хранение медицинских данных (As-Is)
+
+' Верхняя часть: Врач — Медкарта
+actor "Врач" as Doctor
+rectangle "Ввод заключения" as EnterConclusion
+database "Мед.карта (Excel/PDF)" as MedCard
+
+Doctor -[#0000FF]-> EnterConclusion : <color:red>MED</color>
+EnterConclusion -[#0000FF]-> MedCard : <color:red>ввод</color>
+
+' Нижняя часть: Лаборатория — Результаты анализов
+actor "Лаборатория" as Lab
+rectangle "Получение результатов" as GetResults
+database "Результаты анализов (PDF/JPG)" as LabResults
+
+Lab -[#0000FF]-> GetResults : <color:red>MED</color>
+GetResults -[#0000FF]-> LabResults : <color:red>сохранение</color>
+
+' Стилизация "хранилищ" как пунктирных овалов с красным (имитация уязвимости):
+skinparam databaseBackgroundColor #CCCCCC
+skinparam databaseBorderColor red
+skinparam databaseBorderThickness 2
+@enduml
