@@ -1,0 +1,33 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+
+AddElementTag("new", $bgColor="#fff0f3", $borderColor="#e75480", $fontColor="#e75480")
+
+System_Boundary(med, "Медикаменте") {
+    Container(WebApp, "Medical Web App", "Java/Kotlin/React", "Регистрация, расписание, карточки")
+    Container(EMR, "EMR DB", "PostgreSQL", "Медицинские и персональные данные")
+    Container(Consent, "Consent Management", "Сервис согласий", "Хранение и обработка согласий", $tags="new")
+    Container(Tagging, "Data Tagging & Classification", "Классификация", "Автоматическое тегирование данных", $tags="new")
+    Container(Gateway, "Data Access Gateway", "API Gateway + OPA", "Межслойный контроль доступа, аудит, маскирование", $tags="new")
+    Container(Audit, "Audit & Monitoring", "SIEM/ELK", "Аудит, реагирование на аномалии", $tags="new")
+    Container(Masking, "Data Masking/De-ID", "Python/Spark", "Маскирование, токенизация, деперсонализация", $tags="new")
+    Container(BI, "BI/AI/ML Platform", "PowerBI/Databricks", "Аналитика только по обезличенным данным")
+}
+
+Person(admin, "Administrator")
+Person(doctor, "Doctor")
+Person(patient, "Patient")
+
+Rel(admin, WebApp, "Вводит данные пациентов")
+Rel(doctor, WebApp, "Работает с медкартами")
+Rel(patient, WebApp, "Записывается и смотрит свои данные")
+Rel(WebApp, Gateway, "Весь доступ к персональным и медданным")
+Rel(Gateway, EMR, "Чтение/запись данных с проверкой тегов и согласий")
+Rel(Gateway, Consent, "Проверка согласий на обработку")
+Rel(Gateway, Tagging, "Получение тегов и политики")
+Rel(Gateway, Audit, "Отправка логов и аудита")
+Rel(BI, Masking, "Доступ к данным только через слой деперсонализации")
+Rel(Masking, EMR, "Получение данных (деперсонализация, токенизация)")
+Rel(Masking, Tagging, "Получение тегов и правил маскирования")
+@enduml

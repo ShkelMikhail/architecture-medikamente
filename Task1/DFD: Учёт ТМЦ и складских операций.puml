@@ -1,0 +1,22 @@
+@startuml
+title DFD — Учёт ТМЦ и складских операций (As-Is)
+
+actor "Поставщик" as Supplier
+rectangle "Приём ТМЦ" as Receiving
+database "Журнал ТМЦ\n(Excel)" as TmcJournal
+
+actor "Сотрудник склада" as Storekeeper
+rectangle "Учёт в 1С:Склад" as Sklad1C
+database "1С:Торговля и склад\n(файловый режим)" as OneCTSklad
+
+Supplier -[#0000FF]-> Receiving : <color:red>данные о поставке</color>
+Receiving -[#0000FF]-> TmcJournal : <color:red>запись данных</color>
+Receiving -[#0000FF]-> Sklad1C : <color:red>копирование данных</color>
+Storekeeper -[#0000FF]-> Sklad1C : <color:red>информация о поступлении</color>
+Sklad1C -[#0000FF]-> OneCTSklad : <color:red>ввод данных</color>
+
+' Стилизация
+skinparam databaseBackgroundColor #CCCCCC
+skinparam databaseBorderColor red
+skinparam databaseBorderThickness 2
+@enduml

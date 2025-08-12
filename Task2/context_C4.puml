@@ -1,0 +1,48 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+AddElementTag("new", $bgColor="#fff0f3", $borderColor="#e75480", $fontColor="#e75480")
+
+Person(admin, "Administrator", "Сотрудник ресепшена")
+Person(doctor, "Doctor", "Врач")
+Person(patient, "Patient", "Пациент")
+Person(bookkeeper, "Bookkeeper", "Бухгалтер")
+Person(warehouse, "Warehouse keeper", "Складской сотрудник")
+Person(cashier, "Cassier", "Кассир")
+System_Boundary(med, "Медикаменте") {
+    System(system, "Core Medical System", "Регистрация, приём, учёт пациентов")
+    System(ones_buh, "1С:Бухгалтерия", "Учёт и финансы")
+    System(ones_warehouse, "1С:Торговля и склад", "Учёт ТМЦ")
+    System(mail, "Exchange Mail Server", "Почта и вложения")
+    System(lab, "Laboratory", "Медицинская лаборатория")
+    System(kkm, "ККМ", "Контрольно-кассовые машины")
+    System_Ext(bi, "Analytics Platform", "BI/AI/ML слой", $tags="new")
+    System_Ext(siemaudit, "Audit & Monitoring", "Централизованный аудит и реагирование", $tags="new")
+    System_Ext(consent, "Consent Management", "Управление согласиями", $tags="new")
+    System_Ext(tagging, "Data Tagging & Classification", "Классификация и тегирование данных", $tags="new")
+    System_Ext(gateway, "Data Access Gateway", "Контроль доступа, маскирование, аудит", $tags="new")
+    System_Ext(masking, "Data Masking & De-Identification Layer", "Маскирование/деперсонализация для аналитики", $tags="new")
+}
+
+Rel(admin, system, "Вводит и обновляет данные пациентов")
+Rel(doctor, system, "Работает с медкартами и анализами")
+Rel(patient, system, "Записывается и просматривает свои данные")
+Rel(bookkeeper, ones_buh, "Ведёт учёт и отчётность")
+Rel(warehouse, ones_warehouse, "Управляет ТМЦ")
+Rel(cashier, kkm, "Принимает оплату")
+Rel(system, ones_buh, "Передаёт фин.операции")
+Rel(system, ones_warehouse, "Передаёт данные по ТМЦ")
+Rel(system, mail, "Обменивается вложениями")
+Rel(system, lab, "Получает анализы")
+
+' Privacy by Design новые связи
+Rel(system, gateway, "Весь доступ к чувствительным данным через Gateway")
+Rel(gateway, consent, "Проверяет наличие согласий (PII/MED)")
+Rel(gateway, tagging, "Получает теги и политику доступа")
+Rel(gateway, siemaudit, "Отправляет аудит и логи доступа")
+Rel(bi, masking, "BI/AI/ML доступ только через слой деперсонализации")
+Rel(masking, system, "Получает данные обезличенно через Gateway")
+Rel(masking, tagging, "Проверяет теги, применяет маскирование")
+@enduml
+
+
